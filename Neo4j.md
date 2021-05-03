@@ -98,5 +98,5 @@ Cypher puede ser utilizado para definir índices que agilicen las consultas:
 * **Compuesto:** varias propiedades forman parte del índice.
 
 ## Conclusiones
-1. 
-2. 
+1. Neo4j me parece una herramienta muy interesante, útil y fácil de utilizar. Ya que muchos de los conceptos dados no son nada complejos como lo es SQL y las teorías de grafos.
+2. Esta herramienta viene a ser muy útil para las empresas grandes. Ya que gracias a su fácil visualización de datos, pueden obtener información importantes de una base de datos para crear un análisis de impacto o recomendaciones a usuarios de una red social en tiempo real.
