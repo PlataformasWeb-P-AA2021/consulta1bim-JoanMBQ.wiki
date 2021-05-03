@@ -59,3 +59,44 @@ En Cypher, los tipos de datos se dividen en dos grupos:
 * Relationship: almacena una relación del grafo con sus propiedades.
 * Path: almacena una ruta en el grafo.
 
+## Operaciones
+
+* **CREATE:** permite crear nuevos nodos. Además de relaciones entre nodos.
+* **MATCH:** permite hacer consultas con condiciones sobre los datos de los nodos y sus relaciones. Al igual que en el SELECT de SQL, la operación MATCH en Cypher tiene una cláusula WHERE para expresar condiciones.
+### Otros
+* **IN:** similar a SQL, retorna aquellos nodos cuyo valor en la propiedad esté entre un conjunto de valores dados.
+* **STARTS/ENDS WITH:** comprueba si el string comienza o termina por una secuencia de caracteres.
+* **CONTAINS:** comprueba si el string contiene una cadena concreta de caracteres.
+* **ORDER BY:** ordena de forma ascendente (ASC) o descendente (DESC) los resultados.
+* **LIMIT:** limita el número de nodos retornados.
+* **DISTINCT:** si un resultado se repite, sólo lo devuelve una vez.
+Y al igual que SLQ, Cypher también ofrece operaciones de agregación como count, max, sum, avg, etc.
+
+### SET
+El operador SET puede utilizarse para añadir nuevas propiedades a un nodo.
+
+### REMOVE
+El operador REMOVE puede usarse, al igual que el operador SET, para eliminar propiedades.
+También puede usarse para eliminar etiquetas de un nodo.
+
+### DELETE
+El operador DELETE puede usarse para eliminar nodos. Para eliminar un nodo, es necesario eliminar antes sus relaciones.
+
+### CONSTRAINTS
+
+Cypher permite definir constraints:
+
+* **De unicidad:** los valores de una propiedad o de un conjunto de ellas no pueden repetirse en nodos que compartan una etiqueta. En el ejemplo siguiente, la propiedad “nif” en personas sea única.
+* **De existencia:** obliga a que la propiedad exista en todos los nodos con la misma etiqueta.
+* **De clave (Node Key):** obliga a que una propiedad o un conjunto de estas existan y sean únicas.
+Concepto similar al de Primary Key en el modelo relacional.
+
+### Índices
+
+Cypher puede ser utilizado para definir índices que agilicen las consultas:
+* **Simples:** sólo una propiedad es parte del índice.
+* **Compuesto:** varias propiedades forman parte del índice.
+
+## Conclusiones
+1. 
+2. 
