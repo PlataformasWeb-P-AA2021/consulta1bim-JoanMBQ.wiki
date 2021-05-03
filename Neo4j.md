@@ -22,7 +22,7 @@ los datos.
 Actualmente existen dos posibles arquitecturas para desplegar una base de datos basada en Neo4j:
 
 * **High Available Cluster:** Es la arquitectura que ofrece desde sus inicios Neo4j, que trata de garantizar al máximo la accesibilidad a los datos aunque varios nodos caigan.
-* **Casual Cluster:** introducida por primera vez en la versión 3.1 de Neo4j, su principal objetivo es dotar de una mayor escalabilidad a la base de datos y una mayor eficiencia de las operaciones de lectura mediante la deslocalización de los nodos,
+* **Casual Cluster:** introducida por primera vez en la versión 3.1 de Neo4j, su principal objetivo es dotar de una mayor escalabilidad a la base de datos y una mayor eficiencia de las operaciones de lectura mediante la deslocalización de los nodos.
 
 ### High Available Cluster
 
@@ -31,12 +31,18 @@ En la arquitectura High Available Cluster, un clúster está compuesto de una in
 * Todas las instancias se comunican constantemente con el resto para coordinarse y conocer su estado.
 * Las instancias secundarias se comunican con la principal para obtener actualizaciones de los datos.
 * Las lecturas se pueden hacer sobre cualquier instancia, garantizando la accesibilidad (disponibilidad).
+<p align="center">
+<img width="470" height="400" src="https://raw.githubusercontent.com/PlataformasWeb-P-AA2021/consulta1bim-JoanMBQ/main/img/HAC.png">
+</p>
 
 ### Casual Clúster
 
 En la arquitectura Casual Clúster existen dos tipos de componentes:
 *  Core Servers: su principal cometido es el de salvaguardar los datos, siguiendo el protocolo Raft. De esta forma, la escritura de datos recibida por parte de una aplicación cliente se propaga desde un Core Server al resto, y se considera exitosa si, al menos, la mitad más uno de los Core Servers la ha efectuado con éxito.
 * Read replicas: el cometido de estas réplicas es el de escalar la carga de trabajo de las operaciones de lectura. Contienen réplicas de los datos almacenados en los Core Servers, y pueden recibir peticiones de lectura por parte de los clientes. Cada determinado tiempo (usualmente, milisegundos), lanzan una petición asíncrona a un Core Server para recibir una copia actual de los datos.
+<p align="center">
+<img width="470" height="400" src="https://raw.githubusercontent.com/PlataformasWeb-P-AA2021/consulta1bim-JoanMBQ/main/img/CC.png">
+</p>
 
 ## Lenguaje de consulta y manipulación de datos: Cypher
 
@@ -62,14 +68,46 @@ En Cypher, los tipos de datos se dividen en dos grupos:
 ## Operaciones
 
 * **CREATE:** permite crear nuevos nodos. Además de relaciones entre nodos.
+<p align="center">
+<img width="800" height="225" src="https://raw.githubusercontent.com/PlataformasWeb-P-AA2021/consulta1bim-JoanMBQ/main/img/CREATE.png">
+</p>
+
 * **MATCH:** permite hacer consultas con condiciones sobre los datos de los nodos y sus relaciones. Al igual que en el SELECT de SQL, la operación MATCH en Cypher tiene una cláusula WHERE para expresar condiciones.
+<p align="center">
+<img width="800" height="185" src="https://raw.githubusercontent.com/PlataformasWeb-P-AA2021/consulta1bim-JoanMBQ/main/img/MATCH.png">
+</p>
+
 ### Otros
 * **IN:** similar a SQL, retorna aquellos nodos cuyo valor en la propiedad esté entre un conjunto de valores dados.
+<p align="center">
+<img width="800" height="50" src="https://raw.githubusercontent.com/PlataformasWeb-P-AA2021/consulta1bim-JoanMBQ/main/img/IN.png">
+</p>
+
 * **STARTS/ENDS WITH:** comprueba si el string comienza o termina por una secuencia de caracteres.
+<p align="center">
+<img width="800" height="50" src="https://raw.githubusercontent.com/PlataformasWeb-P-AA2021/consulta1bim-JoanMBQ/main/img/STARTS%20WITH.png">
+</p>
+
 * **CONTAINS:** comprueba si el string contiene una cadena concreta de caracteres.
+<p align="center">
+<img width="800" height="50" src="https://raw.githubusercontent.com/PlataformasWeb-P-AA2021/consulta1bim-JoanMBQ/main/img/CONTAINS.png">
+</p>
+
 * **ORDER BY:** ordena de forma ascendente (ASC) o descendente (DESC) los resultados.
+<p align="center">
+<img width="800" height="50" src="https://raw.githubusercontent.com/PlataformasWeb-P-AA2021/consulta1bim-JoanMBQ/main/img/ORDER%20BY.png">
+</p>
+
 * **LIMIT:** limita el número de nodos retornados.
+<p align="center">
+<img width="800" height="50" src="https://raw.githubusercontent.com/PlataformasWeb-P-AA2021/consulta1bim-JoanMBQ/main/img/LIMIT.png">
+</p>
+
 * **DISTINCT:** si un resultado se repite, sólo lo devuelve una vez.
+<p align="center">
+<img width="800" height="50" src="https://raw.githubusercontent.com/PlataformasWeb-P-AA2021/consulta1bim-JoanMBQ/main/img/DISTINCT.png">
+</p>
+
 Y al igual que SLQ, Cypher también ofrece operaciones de agregación como count, max, sum, avg, etc.
 
 ### SET
